@@ -1,0 +1,1431 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nice to meet you</title>
+<style>
+/* SOFT TECH DESIGN TOKENS */
+:root {
+  --bg-paper: #f0f2f5;
+  --bg-surface: #ffffff;
+  --text-main: #1a202c;
+  --text-dim: #4a5568;
+  --accent: #4a90e2;
+  --border: #e2e8f0;
+  --success: #48bb78;
+  --error: #f56565;
+
+  /* Context Colors */
+  --ctx-1: #4a90e2; /* Speaking */
+  --ctx-2: #9f7aea; /* Vocab */
+  --ctx-3: #68d391; /* Listening */
+  --ctx-4: #ed8936; /* Grammar */
+  --ctx-5: #fc8181; /* Practice */
+  --ctx-6: #4fd1c5; /* Dictionary */
+
+  /* Audio box helpers */
+  --card-bg: var(--bg-surface);
+  --radius: 24px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.06);
+  --border-color: var(--border);
+  --text-muted: var(--text-dim);
+}
+
+html { font-size: 20px; scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--text-main);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0 20px 100px;
+  min-height: 100vh;
+  transition: background-color 0.5s ease;
+}
+
+/* PROMINENT STATIC TECH GRAPHICS */
+.tech-bg {
+position: fixed;
+top: 0; left: 0; width: 100%; height: 100%;
+pointer-events: none;
+z-index: -1;
+opacity: 0.3;
+}
+.tech-bg::before {
+content: "";
+position: absolute;
+background-size: cover;
+inset: 0;
+background-image: url("https://www.linguahouse.com/linguafiles/md5/89f40f657fb9a2ba3b6042c396e1672e");
+mask-image: radial-gradient(circle at center, black, transparent 100%);
+}
+
+/* Background Shifts */
+body.ctx-1 { --accent: var(--ctx-1); background-color: #dbe5e7; }
+body.ctx-2 { --accent: var(--ctx-2); background-color: #f5f2f8; }
+body.ctx-3 { --accent: var(--ctx-3); background-color: #f1f8f3; }
+body.ctx-4 { --accent: var(--ctx-4); background-color: #f8f5f1; }
+body.ctx-5 { --accent: var(--ctx-5); background-color: #f8f1f1; }
+body.ctx-6 { --accent: var(--ctx-6); background-color: #f1f8f8; }
+
+/* CONTAINER & HEADER */
+.container { max-width: 850px; margin: 0 auto; position: relative; }
+header { text-align: center; padding: 60px 0 30px; }
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+  font-weight: 800;
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--text-main) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+}
+.subtitle {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* SOFT NAVIGATION */
+.top-nav-wrapper { position: sticky; top: 15px; z-index: 100; margin-bottom: 40px; }
+.top-nav {
+  background: rgba(248, 250, 252, 0.75);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: clamp(4px, 1vw, 8px);
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 15px 35px -10px rgba(0,0,0,0.05);
+  position: relative;
+}
+.nav-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 4px;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 16px;
+  transition: all 0.3s;
+}
+.nav-tab:active { transform: scale(0.95); }
+.nav-tab .label { font-size: 0.85rem; font-weight: 600; color: var(--text-dim); }
+.nav-tab .sub { font-size: 0.6rem; color: #a0aec0; text-transform: uppercase; margin-top: 3px; }
+
+.nav-pill-bg {
+  position: absolute;
+  top: 8px; bottom: 8px; left: 8px;
+  width: calc(16.66% - 3px);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.5s cubic-bezier(0.2, 1, 0.2, 1);
+  z-index: 1;
+}
+
+/* CARDS */
+.card {
+background: #f0f2f5;
+border-radius: 22px;
+border: 1px solid var(--border);
+padding: 30px;
+margin-bottom: 24px;
+box-shadow:
+0 2px 4px rgba(0,0,0,0.02),
+0 10px 20px rgba(0,0,0,0.04),
+0 20px 40px rgba(0,0,0,0.06);
+}
+.card:hover { box-shadow: 0 20px 50px -20px rgba(0,0,0,0.08); }
+h2 {
+  font-size: 1.3rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 0;
+}
+h2::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  background: var(--accent);
+  border-radius: 10px;
+  opacity: 0.6;
+}
+
+/* INPUTS & INTERACTIVES */
+.vocab-item {
+  background: rgba(0, 0, 0, 0.02);
+  padding: 20px 25px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+.vocab-item:hover {
+  background: #fff;
+  border-color: var(--border);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+textarea {
+  width: 95%;
+  border: 2px solid #eaedf0;
+  border-radius: 20px;
+  padding: 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.6);
+  resize: vertical;
+  min-height: 120px;
+  transition: 0.3s;
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.08);
+}
+
+.flashcard {
+  background: #fff;
+  border: 1px solid #eaedf0;
+  padding: 24px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.flashcard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+  border-color: var(--accent);
+}
+.flashcard.correct {
+  background: #f0fff4;
+  border-color: #9cf7b4;
+  border-width: 2px;
+}
+
+.gap-input {
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 600;
+  text-align: center;
+  width: 140px;
+  transition: 0.3s;
+}
+.gap-input:focus { outline: none; background: #fff; border-color: var(--accent); }
+.gap-input.correct { background: #dcfce7; color: #166534; box-shadow: 0 0 15px rgba(72,187,120,0.2); }
+.gap-input.incorrect { background: #fee2e2; color: #991b1b; box-shadow: 0 0 15px rgba(245,101,101,0.2); }
+
+.btn-check {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+}
+.btn-check:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+}
+
+/* PROGRESS BADGE */
+#saveStatus {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--text-main);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: 0.5s;
+  z-index: 1000;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; animation: slideUp 0.6s cubic-bezier(0.2, 1, 0.2, 1); }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Matching grid */
+.q4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  align-items: flex-start;
+}
+.q4-item {
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.q4-item.selected { border-left-color: var(--accent); background: #e8f0fe; }
+.q4-item.correct  { border-left-color: var(--success); background: #e8f5e9; }
+.q4-item.incorrect{ border-left-color: var(--error);   background: #ffebee; }
+
+/* Audio Player */
+.audio-wrapper {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 50px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+.audio-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.audio-frame { width: 100%; height: 60px; border: none; overflow: hidden; }
+
+/* Highlight box */
+.box-highlight {
+  background: #d9ead3;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+}
+/* Highlight box 1/
+.box-highlight1 {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  html { font-size: 18px; }
+  .q4-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 10px; }
+  .card { padding: 25px; border-radius: 24px; }
+  .top-nav .sub { display: none; }
+}
+</style>
+</head>
+<body class="ctx-1">
+<div class="tech-bg"></div>
+
+<div class="container">
+  <header>
+    <div class="subtitle">Unit 1 – First class</div>
+    <h1>Nice to meet you</h1>
+  </header>
+
+  <div class="top-nav-wrapper">
+    <div class="top-nav">
+      <div class="nav-pill-bg"></div>
+      <button type="button" class="nav-tab" onclick="goToPage(1)">
+        <span class="label">Speaking</span>
+        <span class="sub">Speaking</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(2)">
+        <span class="label">Vocabulary</span>
+        <span class="sub">All about me</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(3)">
+        <span class="label">Listening</span>
+        <span class="sub">First meet</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(4)">
+        <span class="label">Grammar</span>
+        <span class="sub">Auxiliaries</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(5)">
+        <span class="label">Practice</span>
+        <span class="sub">Conversation</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(6)">
+        <span class="label">Dictionary</span>
+        <span class="sub">Review</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="saveStatus">Progress saved</div>
+
+  <form id="lessonForm">
+    <!-- PAGE 1: SPEAKING -->
+    <div class="page active" id="page1">
+        <section class="card">
+    <h2>Objectives:</h2>
+    <div class="box-highlight1">
+    <ul>
+      <li>talk about yourself and people you know</li>
+      <li>practise listening to conversations in which people
+meet for the first time</li>
+      <li>practise asking follow-up questions</li>
+    </ul>
+    </div>
+  </section>
+      <section class="card">
+        <h2>Key vocabulary</h2>
+        <p>Click a card to add the term to your personal <strong>Dictionary</strong>.</p>
+        <div id="flashcardGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
+      </section>
+
+      <section class="card">
+        <h2>1.1 Work in pairs. Look at the photo. Discuss the questions.</h2>
+        <div style="text-align:center; margin-bottom:18px;">
+          <img src="https://www.mpg.de/16461088/original-1613985362.jpg?t=eyJ3aWR0aCI6MTIwMCwiaGVpZ2h0IjpudWxsLCJmaXQiOm51bGwsIm9ial9pZCI6MTY0NjEwODh9--4d0884ce141fa9bec56f7e10e980c7563f77d885"
+               alt="Classroom setting"
+               style="max-width:100%; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+        </div>
+        <p>• What do you think they are learning?</p>
+        <p>• Do you know anyone who can use sign language?</p>
+        <p>• Why do you think people might decide to take a course like this?</p>
+        <p>• Would you like to take a course like this? Why? / Why not?</p>
+        <textarea id="p1_notes1" placeholder="Write your ideas here..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>1.2 Discuss the questions.</h2>
+        <p>1. Why are you learning English?</p>
+        <p>2. What English classes have you done before? Where?</p>
+        <p>3. Are you still friends with people from previous classes? Tell your partner about them.</p>
+        <textarea id="p1_notes2" placeholder="Notes from your discussion..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 2: VOCABULARY -->
+    <div class="page" id="page2">
+      <section class="card">
+        <h2>2.1 Vocabulary – All about me</h2>
+        <p>Decide which <strong>two</strong> of the words/phrases in the box could replace the words in italics in the sentences below to talk about the same topic. Type <strong>one</strong> correct replacement for each.</p>
+        <div class="vocab-item" style="border:2px dashed var(--accent); background:rgba(255,255,255,0.8); text-align:center; font-size: 0.9rem;">
+          <strong>Word box:</strong> architecture, engaged, engineering, a flight attendant, hiking, a laboratory, a nursery, separated, a translator, a twin, an only child, working out
+        </div>
+        
+        <div class="vocab-item">1. I’m <em>the youngest of five kids</em>.
+          <input class="gap-input" id="v2_1" placeholder="Replacement" style="width:200px">
+        </div>
+        <div class="vocab-item">2. I’m a <em>software engineer</em>.
+          <input class="gap-input" id="v2_2" placeholder="Replacement" style="width:200px">
+        </div>
+        <div class="vocab-item">3. I work in <em>a university</em>.
+          <input class="gap-input" id="v2_3" placeholder="Replacement" style="width:200px">
+        </div>
+        <div class="vocab-item">4. I did a degree in <em>law</em>.
+          <input class="gap-input" id="v2_4" placeholder="Replacement" style="width:200px">
+        </div>
+        <div class="vocab-item">5. I’m really into <em>travelling</em>.
+          <input class="gap-input" id="v2_5" placeholder="Replacement" style="width:200px">
+        </div>
+        <div class="vocab-item">6. I’m <em>single</em>.
+          <input class="gap-input" id="v2_6" placeholder="Replacement" style="width:200px">
+        </div>
+         <h2>2.1 Pronunciation practice</h2>
+         <p>Listen to the words from Exercise 1 and practise
+saying them on their own and in a phrase. Which
+words / phrases do you find hard to say? Practise
+saying them again.</p>
+        <div class="audio-wrapper">
+          <span class="audio-label">🎧 Play Audio</span>
+          <iframe class="audio-frame"
+                  src="https://drive.google.com/file/d/1zaSzc3E4XqoNuA8s97or765iP8VgnoHw/preview">
+          </iframe>
+        </div>
+
+      </section>
+
+      <section class="card">
+        <h2>2.2 Practice</h2>
+        <p>How many true things can you say about yourself or people you know using the language from exercise 2.1?</p>
+        <textarea id="v2_notes" placeholder="Example: I'm really into working out. My sister is an architecture student..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 3: LISTENING -->
+    <div class="page" id="page3">
+     <section class="card">
+  <h2>3.1 Listening – Meeting for the first time</h2>
+  <div class="audio-wrapper">
+    <span class="audio-label">🎧 Play Audio</span>
+    <iframe class="audio-frame"
+            src="https://drive.google.com/file/d/1fNv0i9GXS-Mx-6mFBR0_O-OygTc1pGF-/preview">
+    </iframe>
+  </div>
+  <p>Listen to two conversations in which people meet for the first time. Answer the questions for each conversation.</p>
+  <p>1. Where do they meet?</p>
+  <p>2. Why are they there?</p>
+
+  <label for="conversation1">Conversation 1:</label>
+  <textarea id="conversation1" rows="4" placeholder="They meet at..."></textarea>
+
+  <label for="conversation2">Conversation 2:</label>
+  <textarea id="conversation2" rows="4" placeholder="They meet at..."></textarea>
+</section>
+
+      <section class="card">
+        <h2>3.2 Conversation 1 Details</h2>
+        <p>Listen again and check your answers.</p>
+        <div class="audio-wrapper">
+    <span class="audio-label">🎧 Play Audio</span>
+    <iframe class="audio-frame"
+            src="https://drive.google.com/file/d/1fNv0i9GXS-Mx-6mFBR0_O-OygTc1pGF-/preview">
+    </iframe>
+  </div>
+        <p>1. How is Harry feeling? Why?</p>
+        <p>2. Is Olivia a new student?</p>
+        <p>3. When did Harry start studying Spanish?</p>
+        <p>4. What does he think his strengths and weaknesses are?</p>
+        <p>5. According to Olivia, where is Spanish an official language?</p>
+
+        <textarea id="p3_notes_c1" placeholder="Write your answers for Conversation 1 here..."></textarea>
+     
+        <h2>3.3 Conversation 2 Details</h2>
+        <p>6. How did Noah feel about the talk he attended?</p>
+        <p>7. Where is Noah from? Where is he living now?</p>
+        <p>8. When did Noah move to his current home?</p>
+        <p>9. Has Giuliana visited the city Noah is living in?</p>
+        <p>10. What does Noah do for a living?</p>
+        <textarea id="p3_notes_c2" placeholder="Write your answers for Conversation 2 here..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>3.4 Speaking</h2>
+        <p>Who was the last new person you met? Tell a partner as much as you can about them.</p>
+        <textarea id="p3_speaking_notes" placeholder="Notes..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 4: GRAMMAR -->
+    <div class="page" id="page4">
+      <section class="card">
+        <h2>4.1 Auxiliary verbs</h2>
+        <div class="box-highlight">
+          <p>There are three auxiliary verbs: <strong>be</strong>, <strong>do</strong> and <strong>have</strong>. They are used with different forms of a main verb to make questions, negatives and other structures.</p>
+          <p>• <em>How<strong>’s</strong> it going?</em> (present continuous)</p>
+          <p>• <em><strong>Did</strong> you enjoy it?</em> (past simple)</p>
+          <p>• <em>I <strong>don’t</strong> know.</em> (present simple)</p>
+          <p>• <em>I <strong>haven’t</strong> tried that.</em> (present perfect simple)</p>
+          <p>• <em>I<strong>’ve</strong> learned quite a lot of vocabulary.</em> (present perfect simple)</p>
+          <p>• <em>I<strong>’m</strong> employed on a temporary contract.</em> (present simple passive)</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4.1b Be, do and have – form and use</h2>
+
+        <!-- PART 1: BE -->
+        <div class="box-highlight">
+          <p><strong>Part 1 – The verb be</strong></p>
+          <p>Look at the sentences from the text:</p>
+          <p>A. She isn’t <strong>feeling</strong> very well.</p>
+          <p>B. What are you <strong>studying</strong>?</p>
+          <p>C. They weren’t <strong>living</strong> in Porto at the time.</p>
+          <p>D. The film was <strong>made</strong> about ten years ago.</p>
+          <p>E. What language is that <strong>written</strong> in?</p>
+        </div>
+
+        <p><strong>1. Choose the correct form.</strong></p>
+        <p>In sentences A, B and C, what form are <em>feeling, studying, living</em>?</p>
+        <label>
+          <input type="radio" name="q_be1" value="base"> The base form (infinitive)
+        </label><br>
+        <label>
+          <input type="radio" name="q_be1" value="ing"> The -ing form
+        </label><br>
+        <label>
+          <input type="radio" name="q_be1" value="pp"> The past participle
+        </label>
+
+        <p>Do sentences A, B and C describe an action in progress or a finished fact?</p>
+        <label>
+          <input type="radio" name="q_be2" value="cont"> An action in progress (Continuous)
+        </label><br>
+        <label>
+          <input type="radio" name="q_be2" value="finished"> A finished fact
+        </label>
+
+        <p>In sentences D and E, what form are <em>made, written</em>?</p>
+        <label>
+          <input type="radio" name="q_be3" value="ing"> The -ing form
+        </label><br>
+        <label>
+          <input type="radio" name="q_be3" value="pp"> The past participle
+        </label>
+
+        <p>Compare A (<em>She isn’t feeling ...</em>) with D (<em>The film was made ...</em>).</p>
+        <p>In which sentence does the subject receive the action (Passive Voice)?</p>
+        <p>Sentence 
+          <input class="gap-input" id="q_be4" style="width:70px">
+        </p>
+
+        <p><strong>Rule – be</strong></p>
+        <p>We use be + 
+          <input class="gap-input" id="q_be5" style="width:130px">
+          to form Continuous tenses.
+        </p>
+        <p>We use be + 
+          <input class="gap-input" id="q_be6" style="width:160px">
+          to form the Passive voice.
+        </p>
+
+        <hr style="margin:30px 0; border:none; border-top:1px solid var(--border);">
+
+        <!-- PART 2: DO -->
+        <div class="box-highlight">
+          <p><strong>Part 2 – The verb do</strong></p>
+          <p>F. He doesn’t really <strong>like</strong> this kind of music.</p>
+          <p>G. <strong>Do</strong> you <strong>like</strong> Indian food?</p>
+          <p>H. I didn’t <strong>go</strong> anywhere last night.</p>
+        </div>
+
+        <p><strong>2. Choose the correct form.</strong></p>
+        <p>What form are the main verbs <em>like, go</em>?</p>
+        <label>
+          <input type="radio" name="q_do1" value="past"> Past tense
+        </label><br>
+        <label>
+          <input type="radio" name="q_do1" value="to"> Infinitive with <em>to</em>
+        </label><br>
+        <label>
+          <input type="radio" name="q_do1" value="bare"> Infinitive without <em>to</em>
+        </label>
+
+        <p>Are the sentences F, G and H positive statements, negatives or questions?</p>
+        <p>They are 
+          <input class="gap-input" id="q_do2" style="width:140px">
+          and 
+          <input class="gap-input" id="q_do3" style="width:140px">
+          .
+        </p>
+
+        <p>Which two tenses are used?</p>
+        <p>Present Simple and 
+          <input class="gap-input" id="q_do4" style="width:150px">
+          .
+        </p>
+
+        <p><strong>Rule – do</strong></p>
+        <p>We use do/does/did + 
+          <input class="gap-input" id="q_do5" style="width:150px">
+          to make questions and negatives in the Present Simple and Past Simple.
+        </p>
+
+        <hr style="margin:30px 0; border:none; border-top:1px solid var(--border);">
+
+        <!-- PART 3: HAVE -->
+        <div class="box-highlight">
+          <p><strong>Part 3 – The verb have</strong></p>
+          <p>I. Have you ever <strong>eaten</strong> snake?</p>
+          <p>J. She hasn’t <strong>arrived</strong> yet.</p>
+          <p>K. They had already <strong>left</strong> when I arrived.</p>
+          <p>L. How long have you been <strong>studying</strong> English?</p>
+        </div>
+
+        <p><strong>3. Choose the correct form.</strong></p>
+        <p>In I, J and K, what form are <em>eaten, arrived, left</em>?</p>
+        <label>
+          <input type="radio" name="q_have1" value="ing"> The -ing form
+        </label><br>
+        <label>
+          <input type="radio" name="q_have1" value="pp"> The past participle
+        </label>
+
+        <p>Sentence L uses have + been + studying. It uses have for the Perfect aspect and be + -ing for the:</p>
+        <label>
+          <input type="radio" name="q_have2" value="passive"> Passive
+        </label><br>
+        <label>
+          <input type="radio" name="q_have2" value="cont"> Continuous
+        </label>
+
+        <p><strong>Rule – have</strong></p>
+        <p>We use have/has/had + 
+          <input class="gap-input" id="q_have3" style="width:170px">
+          to form Perfect Simple tenses.
+        </p>
+        <p>We use have/has + been + 
+          <input class="gap-input" id="q_have4" style="width:130px">
+          to form the Present Perfect Continuous.
+        </p>
+
+        <hr style="margin:30px 0; border:none; border-top:1px solid var(--border);">
+
+        <!-- SUMMARY TABLE -->
+        <p><strong>4. Summary check</strong></p>
+        <p>Complete the table.</p>
+
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+            <thead>
+              <tr>
+                <th style="border-bottom:1px solid var(--border); text-align:left; padding:6px;">Auxiliary verb</th>
+                <th style="border-bottom:1px solid var(--border); text-align:left; padding:6px;">Followed by...</th>
+                <th style="border-bottom:1px solid var(--border); text-align:left; padding:6px;">Grammar structure created</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">be</td>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">-ing form</td>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">Continuous tenses</td>
+              </tr>
+              <tr>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">be</td>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">past participle</td>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">
+                  <input class="gap-input" id="q_sum1" style="width:210px">
+                </td>
+              </tr>
+              <tr>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">do</td>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">infinitive (no <em>to</em>)</td>
+                <td style="border-bottom:1px solid var(--border); padding:6px;">Questions / negatives (Simple tenses)</td>
+              </tr>
+              <tr>
+                <td style="padding:6px;">have</td>
+                <td style="padding:6px;">
+                  <input class="gap-input" id="q_sum2" style="width:170px">
+                </td>
+                <td style="padding:6px;">Perfect Simple tenses</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card">
+  <h2>4.2 Exercise – Complete the questions</h2>
+  <p>Complete the questions with the correct form of <strong>be</strong>, <strong>do</strong> or <strong>have</strong>.</p>
+
+  <div class="vocab-item">1. Where <input class="gap-input" id="g8_1"> you live?</div>
+  <div class="vocab-item">2. Who <input class="gap-input" id="g8_2"> you live with?</div>
+  <div class="vocab-item">3. How long have you <input class="gap-input" id="g8_3"> living there?</div>
+  <div class="vocab-item">4. Where <input class="gap-input" id="g8_4"> you born?</div>
+  <div class="vocab-item">5. How long <input class="gap-input" id="g8_5"> it usually take you to get to work/school?</div>
+  <div class="vocab-item">6. What <input class="gap-input" id="g8_6"> you do last weekend? Anything interesting?</div>
+  <div class="vocab-item">7. Why <input class="gap-input" id="g8_7"> you studying at this school?</div>
+  <div class="vocab-item">8. <input class="gap-input" id="g8_8"> you ever been to an English-speaking country?</div>
+  <div class="vocab-item">9. <input class="gap-input" id="g8_9"> anyone else in your family speak English?</div>
+  <div class="vocab-item">10. <input class="gap-input" id="g8_10"> anyone you know ever lived abroad? Where?</div>
+</section>
+<!-- 4.3 Exercise 1 – Choose the correct option -->
+<section class="card">
+  <h2>4.3 Exercise – Choose the correct option</h2>
+  <p>Choose the correct option to complete the sentences.</p>
+
+  <div class="vocab-item">
+    1 I heard you were ill yesterday. 
+    <select class="gap-input" id="ex1_1">
+      <option value=""></option>
+      <option value="is">Is</option>
+      <option value="are">Are</option>
+      <option value="does">Does</option>
+    </select>
+    you feeling better now?
+  </div>
+
+  <div class="vocab-item">
+    2 
+    <select class="gap-input" id="ex1_2">
+      <option value=""></option>
+      <option value="do">Do</option>
+      <option value="does">Does</option>
+    </select>
+    you and your sister get on OK?
+  </div>
+
+  <div class="vocab-item">
+    3 Where 
+    <select class="gap-input" id="ex1_3">
+      <option value=""></option>
+      <option value="did">did</option>
+      <option value="were">were</option>
+    </select>
+    you born?
+  </div>
+
+  <div class="vocab-item">
+    4 
+    <select class="gap-input" id="ex1_4">
+      <option value=""></option>
+      <option value="did">Did</option>
+      <option value="have">Have</option>
+      <option value="were">Were</option>
+    </select>
+    you visited many different countries?
+  </div>
+
+  <div class="vocab-item">
+    5 
+    <select class="gap-input" id="ex1_5">
+      <option value=""></option>
+      <option value="have">Have</option>
+      <option value="has">Has</option>
+      <option value="is">Is</option>
+    </select>
+    your parents met your girlfriend yet?
+  </div>
+
+  <div class="vocab-item">
+    6 Where 
+    <select class="gap-input" id="ex1_6">
+      <option value=""></option>
+      <option value="were">were</option>
+      <option value="did">did</option>
+      <option value="does">does</option>
+    </select>
+    your parents first meet?
+  </div>
+
+  <div class="vocab-item">
+    7 How long 
+    <select class="gap-input" id="ex1_7">
+      <option value=""></option>
+      <option value="are">are you been</option>
+      <option value="has">has you been</option>
+      <option value="have">have you been</option>
+    </select>
+    waiting?
+  </div>
+
+  <div class="vocab-item">
+    8 How long 
+    <select class="gap-input" id="ex1_8">
+      <option value=""></option>
+      <option value="is">is</option>
+      <option value="have">have</option>
+      <option value="has">has</option>
+    </select>
+    he been married?
+  </div>
+
+  <div class="vocab-item">
+    9 When 
+    <select class="gap-input" id="ex1_9">
+      <option value=""></option>
+      <option value="has">has</option>
+      <option value="was">was</option>
+      <option value="were">were</option>
+    </select>
+    the book written?
+  </div>
+
+  <div class="vocab-item">
+    10 The taxi 
+    <select class="gap-input" id="ex1_10">
+      <option value=""></option>
+      <option value="didnt">didn’t</option>
+      <option value="hasnt">hasn’t</option>
+      <option value="wasnt">wasn’t</option>
+    </select>
+    arrived yet.
+  </div>
+</section>
+
+<!-- 4.4 Exercise 2 – Make negatives -->
+<section class="card">
+  <h2>4.4 Exercise – Make negative sentences</h2>
+  <p>Make negative sentences by adding the correct auxiliary verb + not / -n’t.</p>
+
+  <div class="vocab-item">
+    1 She 
+    <input class="gap-input" id="ex2_1_aux" style="width:90px" placeholder="aux + n't">
+    working today, I’m afraid. I think she’s sick.
+  </div>
+
+  <div class="vocab-item">
+    2 Can we go somewhere else? I 
+    <input class="gap-input" id="ex2_2_aux" style="width:90px" placeholder="aux + not">
+    really like this place.
+  </div>
+
+  <div class="vocab-item">
+    3 I don’t see my sister very often. She 
+    <input class="gap-input" id="ex2_3_aux" style="width:90px" placeholder="aux + not">
+    live very near me.
+  </div>
+
+  <div class="vocab-item">
+    4 I 
+    <input class="gap-input" id="ex2_4_aux" style="width:90px" placeholder="aux + not">
+    working at the moment. I need to find a job!
+  </div>
+
+  <div class="vocab-item">
+    5 When I told them, they 
+    <input class="gap-input" id="ex2_5_aux" style="width:90px" placeholder="aux + not">
+    believe me. They said I was lying!
+  </div>
+
+  <div class="vocab-item">
+    6 We 
+    <input class="gap-input" id="ex2_6_aux" style="width:90px" placeholder="aux + not">
+    going away during the holidays. We’re just staying at home.
+  </div>
+
+  <div class="vocab-item">
+    7 He 
+    <input class="gap-input" id="ex2_7_aux" style="width:90px" placeholder="aux + not">
+    studied for his exams at all. He’s going to fail!
+  </div>
+
+  <div class="vocab-item">
+    8 She went home because she 
+    <input class="gap-input" id="ex2_8_aux" style="width:90px" placeholder="aux + not">
+    feeling very well.
+  </div>
+
+  <div class="vocab-item">
+    9 I feel bad because I 
+    <input class="gap-input" id="ex2_9_aux" style="width:90px" placeholder="aux + not">
+    done the homework for today.
+  </div>
+
+  <div class="vocab-item">
+    10 He 
+    <input class="gap-input" id="ex2_10_aux" style="width:90px" placeholder="aux + not">
+    been studying French for very long, but he speaks it really well.
+  </div>
+</section>
+
+<!-- 4.5 Exercise 3 – True for you? -->
+<section class="card">
+  <h2>4.5 Exercise – True for you?</h2>
+  <p>Are these sentences true for you? Rewrite the sentences that aren’t true as negative sentences.</p>
+
+  <div class="vocab-item">
+    1 I play the piano.<br>
+    <input class="gap-input" id="ex3_1" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+
+  <div class="vocab-item">
+    2 I live in a village.<br>
+    <input class="gap-input" id="ex3_2" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+
+  <div class="vocab-item">
+    3 I’m feeling tired.<br>
+    <input class="gap-input" id="ex3_3" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+
+  <div class="vocab-item">
+    4 I watched TV last night.<br>
+    <input class="gap-input" id="ex3_4" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+
+  <div class="vocab-item">
+    5 I like rock music.<br>
+    <input class="gap-input" id="ex3_5" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+
+  <div class="vocab-item">
+    6 I’ve been to the US.<br>
+    <input class="gap-input" id="ex3_6" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+
+  <div class="vocab-item">
+    7 It’s raining at the moment.<br>
+    <input class="gap-input" id="ex3_7" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+
+  <div class="vocab-item">
+    8 It’s been sunny all day.<br>
+    <input class="gap-input" id="ex3_8" style="width:100%; max-width:420px" placeholder="Write your sentence here">
+  </div>
+</section>
+
+
+      <section class="card">
+        <h2>4.3 Speaking</h2>
+        <p>Work in pairs. Ask and answer the questions in exercise 4.2.</p>
+        <textarea id="g4_speaking" placeholder="Write any interesting answers here..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 5: PRACTICE & CONVERSATION -->
+    <div class="page" id="page5">
+      <section class="card">
+        <h2>5.1 Asking follow-up questions</h2>
+        <p>After someone answers a question we’ve asked, we often ask a follow-up question. This helps us find out more details and keeps the conversation going.</p>
+        <div class="box-highlight">
+          <p>A: <em>So <strong>have you studied here before?</strong></em></p>
+          <p>B: <em>Yeah, last term.</em></p>
+          <p>A: <em>Oh really? OK. <strong>And did you enjoy it?</strong></em></p>
+          <p>B: <em>Yeah, it was amazing.</em></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5.2 Matching follow-up questions</h2>
+        <p>Match the questions (1–6) with the follow-up question pairs (a–f). Click one question (left) then one pair (right).</p>
+        <p id="ex10_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-bottom:8px;"></p>
+
+        <div class="q4-grid">
+          <div>
+            <div class="vocab-item q4-item" data-side="left" data-id="1">1. What are you studying?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="2">2. Have you studied here before?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="3">3. What do you do when you’re not studying?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="4">4. Have you got any brothers or sisters?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="5">5. What did you do at the weekend?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="6">6. What do you do?</div>
+          </div>
+          <div>
+            <div class="vocab-item q4-item" data-side="right" data-id="a">
+              a. Which class were you in? / Where did you learn your English?
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="b">
+              b. What year are you in? / What does that involve?
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="c">
+              c. Older or younger? / Where do they live?
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="d">
+              d. Where do you work? / Do you enjoy it?
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="e">
+              e. How often do you do that? / Did you get anything nice?
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="f">
+              f. How long have you been doing that? / What kind of music are you into?
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5.3 Conversation Practice</h2>
+        <p>12. Choose six questions from this lesson that you think are good to ask people when you first meet them. Then think of two more questions you could ask.</p>
+        <p>13. <strong>Imagine you're at a party for language students.</strong> Use your questions to start conversations with others.</p>
+        <textarea id="ex5_conv_prep" placeholder="List your 8 questions here..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 6: DICTIONARY -->
+    <div class="page" id="page6">
+      <section class="card">
+        <h2>My dictionary</h2>
+        <div id="dictContainer"
+             style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
+        <textarea id="dict_notes" placeholder="Notes from your lesson..."></textarea>
+      </section>
+    </div>
+
+    <button type="button" onclick="resetForm()"
+            style="background:none;border:none;color:var(--text-dim);cursor:pointer;display:block;margin:60px auto;font-size:0.9rem;opacity:0.6;">
+      Reset Progress
+    </button>
+  </form>
+</div>
+
+<script>
+const STORAGE_KEY = 'unit1_all_about_me_v1_';
+const DICT_KEY = STORAGE_KEY + 'dict';
+
+/* NAVIGATION */
+function goToPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  document.body.className = 'ctx-' + n;
+  const pill = document.querySelector('.nav-pill-bg');
+  if (pill) pill.style.transform = `translateX(${(n-1) * 100}%)`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* FLASHCARDS DATA */
+const flashcardData = [
+  { word: "according to", def: "as someone says or as something, like a report or the news, states; it introduces where information comes from, for example according to Joaquin or according to the weather forecast." },
+  { word: "accurate", def: "correct and true, with no mistakes; for example an accurate description, an accurate quote or accurate information about a place or event." },
+  { word: "architecture", def: "the design and style of buildings, or the study of how to design buildings; for example ancient Roman architecture or modern city architecture." },
+  { word: "attached", def: "working with or for an organization or group as part of it; for example a researcher attached to a university or two doctors attached to the same hospital." },
+  { word: "to attend", def: "to go to an event and be present there, for example attend a meeting, a conference, school or university." },
+  { word: "based", def: "living or working in a particular place; you can be based in a city or based at a company’s office." },
+  { word: "be into", def: "to like something very much and be very interested in it, for example be into jazz, be into computer games or be into hiking." },
+  { word: "to challenge", def: "to invite or dare someone to compete or take part in something difficult, for example challenge a friend to a game or challenge a team to a match." },
+  { word: "challenging", def: "difficult in a way that tests your skill or ability, but can also be interesting; for example a challenging job, a challenging time or a challenging subject like maths." },
+  { word: "current", def: "happening or being used now, not in the past or future; for example your current job, your current address or the current situation." },
+  { word: "currently", def: "at the present time, now; for example a road is currently closed or someone is currently working in Spain." },
+  { word: "degree", def: "a qualification from a university after you finish a course of study, for example a degree in engineering or a master’s degree." },
+  { word: "engaged", def: "having formally agreed to marry someone; for example a couple who got engaged last year." },
+  { word: "engineering", def: "the work or study of designing and building things such as roads, bridges, machines or systems." },
+  { word: "feedback", def: "comments that tell you how well or badly you did something and how you can improve, for example feedback from your teacher or from customers." },
+  { word: "flight attendant", def: "a person who works on an aircraft and looks after passengers, for example helping with seats, drinks and safety." },
+  { word: "glad", def: "happy about something or pleased that something has happened; you can be glad that something is true or glad to do something." },
+  { word: "to grade", def: "to give a mark or score to a student’s work, for example grade exams, essays or homework." },
+  { word: "hiking", def: "walking long distances for pleasure, especially in the countryside or mountains; you can go hiking at the weekend." },
+  { word: "influence", def: "the power to affect how someone thinks or behaves or how something develops; for example parents can have a big influence on their children." },
+  { word: "to involve", def: "to include something as a necessary part of an activity or situation; for example a job may involve travelling or involve working at weekends." },
+  { word: "laboratory", def: "a special room or building with scientific equipment where people do experiments or study science." },
+  { word: "living", def: "the way you earn money to pay for food, housing and other things; for example make a living as a teacher." },
+  { word: "nursery", def: "a place where babies and very young children are looked after while their parents are at work." },
+  { word: "obviously", def: "in a way that is easy to see or understand; it shows that something is clear, for example obviously we are tired after the long journey." },
+  { word: "official", def: "decided or approved by the government or another authority; for example an official language or an official date." },
+  { word: "only child", def: "a person who has no brothers or sisters." },
+  { word: "originally", def: "in the beginning, before things changed; for example a building was originally a school or you originally planned to study law." },
+  { word: "patient", def: "able to wait or do something that takes a long time without getting angry or upset; for example a patient teacher or being patient with children." },
+  { word: "to present", def: "to describe information to other people in a formal way, for example present at a conference or present your ideas to the class." },
+  { word: "to pretend", def: "to act as if something is true when it is not, for example pretend to be asleep or pretend you don’t know someone." },
+  { word: "qualification", def: "an exam result or certificate that shows you have finished a course or have the skills to do a job." },
+  { word: "relative", def: "considered in relation to something else, not on its own; for example success is relative to how much effort you put in." },
+  { word: "separated", def: "married but no longer living with your husband or wife; for example parents who are separated." },
+  { word: "session", def: "a period of time when a class, meeting or activity happens, for example a training session or a coaching session." },
+  { word: "software", def: "the programs and instructions that run on a computer, for example a software update or new computer software." },
+  { word: "strength", def: "something you are good at or a positive quality or skill that helps you succeed, for example good communication skills are a strength." },
+  { word: "stuff", def: "a general word for things or objects when you do not want to be specific; for example pick up your stuff from the floor." },
+  { word: "temporary", def: "not lasting for a long time, only for a short period; for example a temporary job or temporary accommodation." },
+  { word: "translator", def: "a person whose job is to change spoken or written words from one language into another language." },
+  { word: "twin", def: "one of two children born to the same mother at the same time." },
+  { word: "weakness", def: "something you are not very good at, or a quality that makes you less strong or effective, for example a weakness in maths." },
+  { word: "working out", def: "developing in a good or successful way; for example things are working out well in your new job." }
+];
+
+function getDict() {
+  return JSON.parse(localStorage.getItem(DICT_KEY) || '[]');
+}
+function saveDict(dict) {
+  localStorage.setItem(DICT_KEY, JSON.stringify(dict));
+}
+
+function buildFlashcards() {
+  const grid = document.getElementById('flashcardGrid');
+  if (!grid) return;
+  const dict = getDict();
+  grid.innerHTML = "";
+  flashcardData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flashcard' + (dict.some(d => d.word === item.word) ? ' correct' : '');
+    card.innerHTML = `<strong>${item.word}</strong><div style="font-size:0.85rem; color:var(--text-dim); margin-top:8px">${item.def}</div>`;
+    card.onclick = () => {
+      card.classList.toggle('correct');
+      toggleDict(item);
+    };
+    grid.appendChild(card);
+  });
+}
+
+function toggleDict(item) {
+  let dict = getDict();
+  const idx = dict.findIndex(d => d.word === item.word);
+  if (idx > -1) dict.splice(idx, 1); else dict.push(item);
+  saveDict(dict);
+  renderDict();
+  showSaved();
+}
+
+function renderDict() {
+  const container = document.getElementById('dictContainer');
+  if (!container) return;
+  const dict = getDict();
+  container.innerHTML = dict.length
+    ? dict.map(i => `<div class="flashcard correct"><strong>${i.word}</strong><div>${i.def}</div></div>`).join('')
+    : "<p style='color:var(--text-dim)'>Your dictionary is empty. Click cards in Section 1 to add them.</p>";
+}
+
+function showSaved() {
+  const s = document.getElementById('saveStatus');
+  if (!s) return;
+  s.style.opacity = '1';
+  setTimeout(() => { s.style.opacity = '0'; }, 1000);
+}
+
+/* GENERIC INPUT MARKING */
+function markInput(el, ok) {
+  if (!el) return;
+  el.classList.remove('correct','incorrect');
+  if (!el.value.trim()) return;
+  el.classList.add(ok ? 'correct' : 'incorrect');
+}
+
+/* ===== AUXILIARY THEORY SECTION (be / do / have) – INSTANT CHECK ===== */
+
+const auxTextKey = {
+  q_be4: ['d'],
+  q_be5: ['-ing form','ing form','-ing','ing'],
+  q_be6: ['past participle'],
+  q_do2: ['negatives','negative sentences','negative'],
+  q_do3: ['questions','question sentences','question'],
+  q_do4: ['past simple','simple past'],
+  q_do5: ['infinitive','infinitive without to','base form'],
+  q_have3: ['past participle'],
+  q_have4: ['-ing form','ing form','-ing','ing'],
+  q_sum1: ['passive voice','passive'],
+  q_sum2: ['past participle']
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  // text inputs in theory section
+  Object.keys(auxTextKey).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const val = el.value.trim().toLowerCase();
+      const ok = auxTextKey[id].some(ans => val === ans);
+      markInput(el, ok);
+    });
+  });
+
+  // radio groups helper
+  function wireRadioGroup(name, correctValue) {
+    const radios = document.querySelectorAll('input[type="radio"][name="' + name + '"]');
+    if (!radios.length) return;
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        radios.forEach(r => {
+          const label = r.parentElement;
+          if (!label) return;
+          label.style.backgroundColor = '';
+        });
+        const label = radio.parentElement;
+        if (!label) return;
+        label.style.backgroundColor =
+          radio.value === correctValue ? '#dcfce7' : '#fee2e2';
+      });
+    });
+  }
+
+  // be – form and meaning
+  wireRadioGroup('q_be1', 'ing');
+  wireRadioGroup('q_be2', 'cont');
+  wireRadioGroup('q_be3', 'pp');
+
+  // do – bare infinitive
+  wireRadioGroup('q_do1', 'bare');
+
+  // have – perfect and continuous
+  wireRadioGroup('q_have1', 'pp');
+  wireRadioGroup('q_have2', 'cont');
+});
+
+/* ===== 4.2 GAP QUESTIONS (be / do / have) – INSTANT CHECK ===== */
+
+const ex8Key = {
+  g8_1: ['do'],
+  g8_2: ['do','are'],
+  g8_3: ['been'],
+  g8_4: ['were'],
+  g8_5: ['does'],
+  g8_6: ['did'],
+  g8_7: ['are'],
+  g8_8: ['have'],
+  g8_9: ['does'],
+  g8_10: ['has']
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  Object.keys(ex8Key).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const val = el.value.trim().toLowerCase();
+      const ok = ex8Key[id].some(ans => ans === val);
+      markInput(el, ok);
+    });
+  });
+});
+
+/* ===== 5.2 MATCHING (CLICKABLE PAIRS) ===== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const pairs = { 
+    "1":"b",
+    "2":"a",
+    "3":"f",
+    "4":"c",
+    "5":"e",
+    "6":"d"
+  };
+  
+  let qLeft = null, qRight = null;
+  const fb = document.getElementById('ex10_feedback');
+
+  function clearSelected(side) {
+    document.querySelectorAll('.q4-item[data-side="' + side + '"]')
+      .forEach(el => {
+        if (!el.classList.contains('correct')) el.classList.remove('selected','incorrect');
+      });
+  }
+
+  function updateFeedback() {
+    const allCorrect = Object.keys(pairs).every(id => {
+      const leftEl = document.querySelector('.q4-item[data-side="left"][data-id="' + id + '"]');
+      return leftEl && leftEl.classList.contains('correct');
+    });
+    if (!fb) return;
+    fb.style.color = allCorrect ? 'var(--success)' : 'var(--text-dim)';
+    fb.textContent = allCorrect ? 'All pairs are correct – great conversation skills!' : '';
+  }
+
+  document.querySelectorAll('.q4-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const side = item.dataset.side;
+      const id = item.dataset.id;
+      if (item.classList.contains('correct')) return;
+
+      if (side === 'left') {
+        clearSelected('left');
+        item.classList.add('selected');
+        qLeft = id;
+      } else {
+        clearSelected('right');
+        item.classList.add('selected');
+        qRight = id;
+      }
+
+      if (qLeft && qRight) {
+        const expected = pairs[qLeft];
+        const leftEl = document.querySelector('.q4-item[data-side="left"][data-id="' + qLeft + '"]');
+        const rightEl = document.querySelector('.q4-item[data-side="right"][data-id="' + qRight + '"]');
+        if (!leftEl || !rightEl) return;
+
+        if (qRight === expected) {
+          leftEl.classList.remove('selected','incorrect');
+          rightEl.classList.remove('selected','incorrect');
+          leftEl.classList.add('correct');
+          rightEl.classList.add('correct');
+          if (fb) { fb.style.color = 'var(--success)'; fb.textContent = 'Nice! That follows logically.'; }
+        } else {
+          leftEl.classList.add('incorrect');
+          rightEl.classList.add('incorrect');
+          if (fb) { fb.style.color = 'var(--error)'; fb.textContent = 'Not the best match – try again.'; }
+          setTimeout(() => {
+            leftEl.classList.remove('selected','incorrect');
+            rightEl.classList.remove('selected','incorrect');
+          }, 700);
+        }
+        qLeft = null;
+        qRight = null;
+        updateFeedback();
+      }
+    });
+  });
+});
+
+/* ===== NEW EXERCISES 1–3 – INSTANT CHECK ===== */
+
+/* Exercise 1 – select correct auxiliary */
+const ex1Key = {
+  ex1_1: 'is',      // as in your item; (natural use would be "Are")
+  ex1_2: 'do',
+  ex1_3: 'were',
+  ex1_4: 'have',
+  ex1_5: 'have',
+  ex1_6: 'did',
+  ex1_7: 'have',
+  ex1_8: 'has',
+  ex1_9: 'was',
+  ex1_10: 'hasnt'
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  Object.keys(ex1Key).forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.addEventListener('change', () => {
+      const val = (sel.value || '').toLowerCase();
+      const ok = val === ex1Key[id];
+      markInput(sel, ok);
+    });
+  });
+
+  /* Exercise 2 – negatives */
+  const ex2Key = {
+    ex2_1_aux: ['isn\'t',"isnt","is not"],
+    ex2_2_aux: ['don\'t',"dont","do not"],
+    ex2_3_aux: ['doesn\'t',"doesnt","does not"],
+    ex2_4_aux: ['am not',"\'m not","im not"],
+    ex2_5_aux: ['didn\'t',"didnt","did not"],
+    ex2_6_aux: ['aren\'t',"arent","are not"],
+    ex2_7_aux: ['hasn\'t',"hasnt","has not","hasn’t"],
+    ex2_8_aux: ['wasn\'t',"wasnt","was not"],
+    ex2_9_aux: ['haven\'t',"havent","have not","haven’t"],
+    ex2_10_aux: ['hasn\'t',"hasnt","has not","hasn’t"]
+  };
+
+  Object.keys(ex2Key).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const val = el.value.trim().toLowerCase();
+      const ok = ex2Key[id].some(ans => val === ans);
+      markInput(el, ok);
+    });
+  });
+
+  /* Exercise 3 – model check only for 1 (others free) */
+
+
+  Object.keys(ex3Model).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const val = el.value.trim().toLowerCase();
+      const ok = ex3Model[id].some(ans => val === ans);
+      if (!val) {
+        el.classList.remove('correct','incorrect');
+      } else {
+        markInput(el, ok);
+      }
+    });
+  });
+});
+
+/* AUTOSAVE FOR ALL INPUTS / TEXTAREAS / SELECTS */
+window.addEventListener('load', () => {
+  buildFlashcards();
+  renderDict();
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    if (!el.id) return;
+    const saved = localStorage.getItem(STORAGE_KEY + el.id);
+    if (saved !== null) el.value = saved;
+    el.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY + el.id, el.value);
+      showSaved();
+    });
+    el.addEventListener('change', () => {
+      localStorage.setItem(STORAGE_KEY + el.id, el.value);
+      showSaved();
+    });
+  });
+});
+
+/* RESET */
+function resetForm() {
+  if (confirm('Clear all progress?')) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+</script>
+</body>
+</html>
